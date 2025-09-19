@@ -1,0 +1,41 @@
+nano src/config.py
+
+
+cd /root/bot_spravochnik_suppliers_v4
+mkdir -p src data/templates
+nano requirements.txt
+nano src/config.py
+nano src/sync.py
+nano src/supplier_search.py
+nano src/bot.py
+source .venv/bin/activate || (python3 -m venv .venv && source .venv/bin/activate)
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m py_compile src/*.py
+python -m src.bot
+cd /root/bot_spravochnik_suppliers_v4
+nano src/import_suppliers.py
+nano src/auth.py
+nano src/links.py
+
+
+source .venv/bin/activate || (python3 -m venv .venv && source .venv/bin/activate)
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+# положи файл .xlsx в data/templates/ и запусти:
+python -m src.import_suppliers "data/templates/suppliers.xlsx"
+# (или ваш файл: "data/templates/Поставщики.xlsx")
+
+python -m py_compile src/*.py
+python -m src.bot
+cd /root/bot_spravochnik_suppliers_v4
+pwd
+ls -l src/bot.py .env
+source .venv/bin/activate || (python3 -m venv .venv && source .venv/bin/activate)
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+python -c 'from dotenv import load_dotenv; import os; load_dotenv(); t=os.getenv("BOT_TOKEN"); print((t or "")[:15])'
+
+TOKEN=$(python -c 'from dotenv import load_dotenv;import os;load_dotenv();print(os.getenv("BOT_TOcd /root/bot_spravochnik_suppliers_v4 && (python3 -m venv .venv >/dev/null 2>&1 || true) && source .venv/bin/activate && python -m pip -q install --upgrade pip && python -m pip -q install -r requirements.txt && TOKEN=$(grep -E '^BOT_TOKEN=' .env | cut -d= -f2- | tr -d '\r') && curl -s "https://api.telegram.org/bot${TOKEN}/deleteWebhook?drop_pending_updates=true" >/dev/null && ([ -f data/templates/suppliers.xlsx ] && python -m src.import_suppliers "data/templates/suppliers.xlsx" || true) && ([ -f data/templates/Поставщики.xlsx ] && python -m src.import_suppliers

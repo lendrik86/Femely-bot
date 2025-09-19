@@ -1,0 +1,3 @@
+cd "D:\Линар\bot_spravochnik_suppliers_v4"
+python -m src.bot
+
